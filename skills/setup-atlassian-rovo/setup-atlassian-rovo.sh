@@ -44,9 +44,10 @@ Finish in your terminal:
      …then reload:  source "$ENV_FILE"
 
   2. Restart Claude Code (fresh session, so the env var is in its environment). The vendored atlassian
-     plugin's 'atlassian' server connects with this token — check /mcp shows it connected and that
-     bitbucket* tools are listed. No bitbucket* tool => the Bitbucket workspace is not linked to the
-     org (admin prerequisite).
+     plugin's 'atlassian' server (v2 endpoint) connects with this token — check /mcp shows it
+     connected. The v2 endpoint has no bitbucket* tool: the skills call Bitbucket REST with the same
+     variable. Check it (prints only the HTTP status, 200 expected):
+         curl -s -o /dev/null -w '%{http_code}\\n' -H "Authorization: Basic \$${ENV_VAR}" https://api.bitbucket.org/2.0/user
 
 Security follow-ups:
   - If a token was ever added in clear (an old 'atlassian-rovo' entry) or pasted into a chat, it is
